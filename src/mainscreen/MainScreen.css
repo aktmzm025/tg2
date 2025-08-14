@@ -1,0 +1,1206 @@
+/* JRPG 스타일 메인 화면 */
+.jrpg-main-screen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.jrpg-background {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.jrpg-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 30, 60, 0.8) 0%,
+    rgba(40, 20, 60, 0.7) 50%,
+    rgba(60, 40, 20, 0.8) 100%
+  );
+  z-index: 0;
+}
+
+/* 뒤로가기 버튼 */
+.jrpg-back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  padding: 12px 24px;
+  background: linear-gradient(145deg, #2d1b69, #4c1d95);
+  border: 2px solid #8b5cf6;
+  border-radius: 25px;
+  color: #fbbf24;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.jrpg-back-button:hover {
+  background: linear-gradient(145deg, #4c1d95, #6d28d9);
+  border-color: #a78bfa;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+/* 메인 컨테이너 */
+.jrpg-main-container {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr 280px;
+  grid-template-rows: 1fr;
+  gap: 20px;
+  padding: 80px 20px 20px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 캐릭터 선택 패널 */
+.jrpg-character-panel {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.95));
+  border: 3px solid #fbbf24;
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(251, 191, 36, 0.2);
+  overflow-y: auto;
+}
+
+.panel-title {
+  color: #fbbf24;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  border-bottom: 2px solid #fbbf24;
+  padding-bottom: 10px;
+}
+
+.character-selection-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.jrpg-character-card {
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.9), rgba(55, 65, 81, 0.9));
+  border: 2px solid rgba(156, 163, 175, 0.5);
+  border-radius: 15px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.jrpg-character-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.jrpg-character-card:hover::before {
+  left: 100%;
+}
+
+.jrpg-character-card:hover {
+  background: linear-gradient(135deg, rgba(91, 33, 182, 0.8), rgba(76, 29, 149, 0.8));
+  border-color: #a78bfa;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(167, 139, 250, 0.4);
+}
+
+.jrpg-character-card.selected {
+  background: linear-gradient(135deg, rgba(126, 34, 206, 0.9), rgba(147, 51, 234, 0.9));
+  border-color: #fbbf24;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+.character-portrait {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 10px auto;
+  border-radius: 50%;
+  border: 3px solid #fbbf24;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.character-info {
+  text-align: center;
+  color: white;
+}
+
+.character-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #fbbf24;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.character-title {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+
+.character-level {
+  font-size: 0.9rem;
+  color: #34d399;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.character-element {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+  display: inline-block;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.element-fire {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.element-arcane {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+}
+
+.element-shadow {
+  background: linear-gradient(135deg, #374151, #1f2937);
+  color: #d1d5db;
+  border: 1px solid #6b7280;
+}
+
+.character-health-bar {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.health-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #f87171);
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+/* 상세 정보 패널 */
+.jrpg-details-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.character-showcase {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.95));
+  border: 3px solid #8b5cf6;
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.showcase-portrait {
+  width: 120px;
+  height: 120px;
+  border-radius: 15px;
+  border: 4px solid #fbbf24;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.showcase-info {
+  flex: 1;
+  color: white;
+}
+
+.showcase-name {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.showcase-title {
+  font-size: 1.2rem;
+  color: #a78bfa;
+  font-style: italic;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.showcase-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.vital-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vital-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vital-label {
+  min-width: 60px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.vital-progress {
+  flex: 1;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.vital-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 8px;
+}
+
+.hp-fill {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.mp-fill {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.vital-numbers {
+  min-width: 80px;
+  text-align: right;
+  font-weight: bold;
+  color: #fbbf24;
+}
+
+/* JRPG 탭 시스템 */
+.jrpg-tabs-section {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.95));
+  border: 3px solid #8b5cf6;
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  flex: 1;
+}
+
+.jrpg-tab-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.jrpg-tab-button {
+  padding: 12px 20px;
+  background: linear-gradient(145deg, rgba(75, 85, 99, 0.8), rgba(55, 65, 81, 0.8));
+  border: 2px solid rgba(156, 163, 175, 0.5);
+  border-radius: 15px;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  font-weight: bold;
+  position: relative;
+  overflow: hidden;
+}
+
+.jrpg-tab-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.jrpg-tab-button:hover::before {
+  left: 100%;
+}
+
+.jrpg-tab-button:hover {
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.6), rgba(124, 58, 237, 0.6));
+  border-color: #a78bfa;
+  color: #fbbf24;
+  transform: translateY(-2px);
+}
+
+.jrpg-tab-button.active {
+  background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+  border-color: #fbbf24;
+  color: #fbbf24;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+}
+
+.jrpg-tab-content {
+  color: white;
+  min-height: 350px;
+}
+
+/* 간소화된 스탯 */
+.simplified-stats {
+  margin-bottom: 25px;
+}
+
+.luck-fill {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+}
+
+/* 상점 탭 */
+.shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #8b5cf6;
+}
+
+.player-gold {
+  color: #fbbf24;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.shop-item {
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.8), rgba(55, 65, 81, 0.8));
+  border: 2px solid rgba(156, 163, 175, 0.5);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.shop-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.item-price {
+  color: #fbbf24;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+
+.buy-button {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 6px 12px;
+  background: linear-gradient(145deg, #10b981, #059669);
+  border: 2px solid #34d399;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.buy-button:hover {
+  background: linear-gradient(145deg, #059669, #047857);
+  transform: scale(1.05);
+}
+
+/* 아티펙트 탭 */
+.artifacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.artifact-item {
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.8), rgba(55, 65, 81, 0.8));
+  border: 2px solid rgba(156, 163, 175, 0.5);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.artifact-item.equipped {
+  border-color: #10b981;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+.artifact-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.artifact-icon-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.artifact-icon {
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  border: 2px solid #8b5cf6;
+}
+
+.equipped-badge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #10b981;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+.artifact-details {
+  flex: 1;
+}
+
+.artifact-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fbbf24;
+  margin-bottom: 4px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.artifact-type {
+  font-size: 0.85rem;
+  color: #a78bfa;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.artifact-effect {
+  font-size: 0.9rem;
+  color: #34d399;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.artifact-description {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  line-height: 1.4;
+}
+
+.equip-button {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 6px 12px;
+  background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+  border: 2px solid #a78bfa;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.equip-button.equipped {
+  background: linear-gradient(145deg, #10b981, #059669);
+  border-color: #34d399;
+}
+
+.equip-button:hover {
+  transform: scale(1.05);
+}
+
+/* 스킬 선택 탭 */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.skill-item {
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.8), rgba(55, 65, 81, 0.8));
+  border: 2px solid rgba(156, 163, 175, 0.5);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-item.learned {
+  border-color: #10b981;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+.skill-item.locked {
+  opacity: 0.6;
+  filter: grayscale(50%);
+}
+
+.skill-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.learned-badge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #10b981;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+.learn-button {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 6px 12px;
+  background: linear-gradient(145deg, #f59e0b, #d97706);
+  border: 2px solid #fbbf24;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.learn-button.learned {
+  background: linear-gradient(145deg, #10b981, #059669);
+  border-color: #34d399;
+  cursor: not-allowed;
+}
+
+.learn-button:hover:not(.learned) {
+  background: linear-gradient(145deg, #d97706, #b45309);
+  transform: scale(1.05);
+}
+
+.stat-section-title {
+  color: #fbbf24;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  border-bottom: 2px solid #8b5cf6;
+  padding-bottom: 8px;
+}
+
+.stat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-label {
+  min-width: 40px;
+  font-weight: bold;
+  color: #fbbf24;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 7px;
+}
+
+.atk-fill {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.def-fill {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.mag-fill {
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+}
+
+.spd-fill {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.stat-value {
+  min-width: 35px;
+  text-align: right;
+  font-weight: bold;
+  color: white;
+}
+
+.attribute-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.attribute-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.attribute-name {
+  font-size: 0.85rem;
+  color: #a78bfa;
+}
+
+.attribute-value {
+  font-weight: bold;
+  color: #fbbf24;
+}
+
+.exp-section {
+  margin-top: 20px;
+}
+
+.exp-bar {
+  height: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 2px solid #fbbf24;
+}
+
+.exp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  transition: width 0.5s ease;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+}
+
+.exp-text {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  font-weight: bold;
+}
+
+/* 인벤토리 탭 */
+.jrpg-inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.jrpg-inventory-item {
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.8), rgba(55, 65, 81, 0.8));
+  border: 2px solid rgba(156, 163, 175, 0.5);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.jrpg-inventory-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.jrpg-inventory-item:hover::before {
+  left: 100%;
+}
+
+.jrpg-inventory-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.item-icon-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.item-icon {
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  border: 2px solid #fbbf24;
+}
+
+.item-quantity {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fbbf24;
+  margin-bottom: 4px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.item-type {
+  font-size: 0.85rem;
+  color: #a78bfa;
+  text-transform: capitalize;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.item-description {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  line-height: 1.4;
+}
+
+/* 스킬 탭 */
+.jrpg-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.jrpg-skill-item {
+  background: linear-gradient(135deg, rgba(75, 85, 99, 0.8), rgba(55, 65, 81, 0.8));
+  border: 2px solid rgba(156, 163, 175, 0.5);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.jrpg-skill-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.jrpg-skill-item:hover::before {
+  left: 100%;
+}
+
+.jrpg-skill-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.skill-icon-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.skill-icon {
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  border: 2px solid #8b5cf6;
+}
+
+.skill-level {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #10b981;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+.skill-details {
+  flex: 1;
+}
+
+.skill-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fbbf24;
+  margin-bottom: 4px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.skill-cost {
+  font-size: 0.85rem;
+  color: #60a5fa;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.skill-description {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.skill-damage,
+.skill-heal,
+.skill-effect {
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.skill-damage {
+  background: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.skill-heal {
+  background: rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+.skill-effect {
+  background: rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+}
+
+/* 배틀 섹션 */
+.jrpg-battle-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jrpg-battle-button {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(145deg, #7c2d12, #dc2626, #ea580c);
+  border: 4px solid #fbbf24;
+  border-radius: 25px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 
+    0 10px 30px rgba(220, 38, 38, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.jrpg-battle-button:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 
+    0 15px 40px rgba(220, 38, 38, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    0 0 30px rgba(251, 191, 36, 0.5);
+}
+
+.battle-button-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.battle-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: battleIconFloat 2s ease-in-out infinite;
+}
+
+.battle-text {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #fbbf24;
+}
+
+.battle-subtext {
+  font-size: 1rem;
+  color: #e5e7eb;
+  font-style: italic;
+}
+
+.battle-button-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(251, 191, 36, 0.4), 
+    transparent);
+  transition: left 0.8s ease;
+}
+
+.jrpg-battle-button:hover .battle-button-glow {
+  left: 100%;
+}
+
+/* 레어도 색상 */
+.rarity-common {
+  border-color: #9ca3af;
+}
+
+.rarity-uncommon {
+  border-color: #10b981;
+}
+
+.rarity-rare {
+  border-color: #3b82f6;
+}
+
+.rarity-epic {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+.rarity-legendary {
+  border-color: #f59e0b;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+  animation: legendaryGlow 2s ease-in-out infinite alternate;
+}
+
+/* 애니메이션 (selectedPulse 제거) */
+@keyframes battleIconFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes legendaryGlow {
+  from {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.8);
+  }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1400px) {
+  .jrpg-main-container {
+    grid-template-columns: 280px 1fr 240px;
+  }
+  
+  .jrpg-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1200px) {
+  .jrpg-main-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 15px;
+  }
+  
+  .character-showcase {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .showcase-portrait {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .jrpg-battle-button {
+    height: 120px;
+  }
+  
+  .battle-text {
+    font-size: 1.3rem;
+  }
+  
+  .battle-icon {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .jrpg-tab-buttons {
+    flex-direction: column;
+  }
+  
+  .jrpg-inventory-grid,
+  .jrpg-skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .character-selection-grid {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 10px;
+  }
+  
+  .jrpg-character-card {
+    min-width: 200px;
+  }
+}

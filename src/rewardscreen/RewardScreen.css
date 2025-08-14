@@ -1,0 +1,609 @@
+/* 애니메이션 */
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 20px rgba(74, 158, 255, 0.5);
+  }
+  to {
+    text-shadow: 0 0 40px rgba(74, 158, 255, 0.8);
+  }
+}/* JRPG 스타일 보상 선택 화면 */
+.jrpg-reward-screen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.jrpg-reward-background {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.jrpg-reward-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 20, 60, 0.9) 0%,
+    rgba(50, 30, 80, 0.8) 50%,
+    rgba(70, 50, 30, 0.9) 100%
+  );
+  z-index: 0;
+}
+
+/* 보상 헤더 */
+.reward-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 20px 20px 20px;
+  background: linear-gradient(180deg, 
+    rgba(0, 0, 0, 0.8) 0%, 
+    rgba(0, 0, 0, 0.6) 50%,
+    transparent 100%);
+}
+
+.reward-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  background: linear-gradient(135deg,
+    #fbbf24 0%,
+    #f59e0b 50%,
+    #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+  animation: titleGlow 3s ease-in-out infinite alternate;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.reward-subtitle {
+  font-size: 1.4rem;
+  color: #e5e7eb;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  opacity: 0.9;
+  letter-spacing: 1px;
+}
+
+/* 보상 선택 컨테이너 */
+.reward-selection-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+  gap: 40px;
+}
+
+.reward-instructions {
+  text-align: center;
+  color: #a78bfa;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+/* 보상 카드 그리드 */
+.reward-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+  max-width: 1600px;
+  width: 100%;
+  padding: 40px;
+}
+
+/* 보상 카드 */
+.reward-card {
+  background: linear-gradient(145deg, 
+    rgba(30, 41, 59, 0.95), 
+    rgba(51, 65, 85, 0.95));
+  border: 3px solid #8b5cf6;
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(139, 92, 246, 0.2);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 480px;
+  width: 100%;
+  animation: cardAppear 0.8s ease-out forwards;
+  margin: 15px;
+}
+
+/* 선택된 카드 스타일 */
+.reward-card.selected {
+  border-color: #fbbf24 !important;
+  background: linear-gradient(145deg, 
+    rgba(251, 191, 36, 0.2), 
+    rgba(245, 158, 11, 0.3)) !important;
+  box-shadow: 
+    0 0 60px rgba(251, 191, 36, 1),
+    0 0 120px rgba(251, 191, 36, 0.6),
+    inset 0 0 40px rgba(255, 255, 255, 0.4) !important;
+  animation: selectedCardExplosion 1s ease-out forwards, selectedCardPulse 2s ease-in-out infinite 1s !important;
+  transform: scale(1.15) !important;
+  z-index: 20 !important;
+}
+
+/* 선택되지 않은 카드들 페이드 아웃 */
+.reward-card.faded {
+  opacity: 0.2 !important;
+  filter: grayscale(100%) blur(2px) !important;
+  transform: scale(0.9) !important;
+  pointer-events: none !important;
+  transition: all 0.8s ease-out !important;
+}
+
+.reward-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(251, 191, 36, 0.2), 
+    transparent);
+  transition: left 0.6s ease;
+}
+
+.reward-card:hover::before {
+  left: 100%;
+}
+
+.reward-card:hover {
+  background: linear-gradient(145deg, 
+    rgba(91, 33, 182, 0.9), 
+    rgba(76, 29, 149, 0.9));
+  border-color: #fbbf24;
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 12px 35px rgba(251, 191, 36, 0.4),
+    inset 0 2px 4px rgba(251, 191, 36, 0.3);
+  z-index: 10;
+}
+
+/* 보상 타입별 스타일 */
+.reward-card.skill-card {
+  border-color: #ef4444;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.reward-card.skill-card:hover {
+  border-color: #fbbf24;
+  box-shadow: 
+    0 15px 40px rgba(239, 68, 68, 0.4),
+    inset 0 2px 4px rgba(251, 191, 36, 0.3);
+}
+
+.reward-card.item-card {
+  border-color: #10b981;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.reward-card.item-card:hover {
+  border-color: #fbbf24;
+  box-shadow: 
+    0 15px 40px rgba(16, 185, 129, 0.4),
+    inset 0 2px 4px rgba(251, 191, 36, 0.3);
+}
+
+.reward-card.artifact-card {
+  border-color: #f59e0b;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(245, 158, 11, 0.2);
+}
+
+.reward-card.artifact-card:hover {
+  border-color: #fbbf24;
+  box-shadow: 
+    0 15px 40px rgba(245, 158, 11, 0.4),
+    inset 0 2px 4px rgba(251, 191, 36, 0.3);
+}
+
+/* 보상 아이콘 */
+.reward-icon-container {
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  border: 4px solid #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.reward-icon {
+  font-size: 4rem;
+  animation: iconFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.5));
+}
+
+/* 레어도 표시 */
+.rarity-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 3px solid white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.rarity-common {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+  color: white;
+}
+
+.rarity-uncommon {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.rarity-rare {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.rarity-epic {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+  animation: epicGlow 2s ease-in-out infinite alternate;
+}
+
+.rarity-legendary {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  animation: legendaryGlow 2s ease-in-out infinite alternate;
+}
+
+/* 보상 정보 */
+.reward-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+}
+
+.reward-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #fbbf24;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reward-type {
+  font-size: 0.9rem;
+  color: #a78bfa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  min-height: 20px;
+}
+
+.reward-description {
+  font-size: 0.95rem;
+  color: #e5e7eb;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  min-height: 80px;
+}
+
+.reward-effect {
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.effect-damage {
+  background: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  border: 2px solid #ef4444;
+}
+
+.effect-heal {
+  background: rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+  border: 2px solid #10b981;
+}
+
+.effect-buff {
+  background: rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+  border: 2px solid #8b5cf6;
+}
+
+.effect-special {
+  background: rgba(245, 158, 11, 0.3);
+  color: #fcd34d;
+  border: 2px solid #f59e0b;
+}
+
+/* 선택 버튼 */
+.select-reward-button {
+  width: 100%;
+  padding: 12px 20px;
+  background: linear-gradient(145deg, #7c2d12, #dc2626);
+  border: 3px solid #fbbf24;
+  border-radius: 15px;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 
+    0 4px 12px rgba(220, 38, 38, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  margin-top: auto;
+  min-height: 45px;
+}
+
+.select-reward-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent);
+  transition: left 0.5s ease;
+}
+
+.select-reward-button:hover {
+  background: linear-gradient(145deg, #dc2626, #b91c1c);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(220, 38, 38, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.select-reward-button:hover::before {
+  left: 100%;
+}
+
+/* 하단 버튼 영역 */
+.reward-bottom-actions {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.8) 100%);
+}
+
+.skip-rewards-button {
+  padding: 15px 30px;
+  background: linear-gradient(145deg, #4a5568, #2d3748);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.skip-rewards-button:hover {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* 애니메이션 */
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+  }
+  to {
+    text-shadow: 0 0 40px rgba(251, 191, 36, 0.8);
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes epicGlow {
+  from {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 15px rgba(139, 92, 246, 0.3);
+  }
+  to {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 25px rgba(139, 92, 246, 0.6);
+  }
+}
+
+@keyframes legendaryGlow {
+  from {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(245, 158, 11, 0.5);
+  }
+  to {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 30px rgba(245, 158, 11, 0.8);
+  }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1200px) {
+  .reward-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    max-width: 1400px;
+    padding: 30px;
+  }
+  
+  .reward-title {
+    font-size: 2.8rem;
+  }
+  
+  .reward-card {
+    height: 450px;
+    padding: 20px;
+    margin: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reward-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 20px;
+  }
+  
+  .reward-title {
+    font-size: 2.2rem;
+  }
+  
+  .reward-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .reward-card {
+    height: 400px;
+    padding: 15px;
+    margin: 8px;
+  }
+  
+  .reward-icon-container {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .reward-icon {
+    font-size: 3rem;
+  }
+  
+  .reward-bottom-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .reward-selection-container {
+    padding: 30px 15px;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reward-header {
+    padding: 20px 15px 15px 15px;
+  }
+  
+  .reward-title {
+    font-size: 1.8rem;
+  }
+  
+  .reward-subtitle {
+    font-size: 1rem;
+  }
+  
+  .reward-selection-container {
+    padding: 20px 10px;
+    gap: 25px;
+  }
+  
+  .reward-cards-grid {
+    gap: 30px;
+    padding: 15px;
+  }
+  
+  .reward-card {
+    height: 380px;
+    padding: 12px;
+    margin: 5px;
+  }
+}
